@@ -1,9 +1,9 @@
 {
   "features": {
     "ghcr.io/faangbait/dnf-features/claude:1": {
-      "version": "1.0.6",
-      "resolved": "ghcr.io/faangbait/dnf-features/claude@sha256:ad4e155d9dadd3c1c076b574ca9cecb2eb57222eb8cad7ff3391b39def2e2402",
-      "integrity": "sha256:ad4e155d9dadd3c1c076b574ca9cecb2eb57222eb8cad7ff3391b39def2e2402"
+      "version": "1.0.7",
+      "resolved": "ghcr.io/faangbait/dnf-features/claude@sha256:7a447951818a182620941616fc0adec4525a0ae90eb910b5aef8337b81728bb3",
+      "integrity": "sha256:7a447951818a182620941616fc0adec4525a0ae90eb910b5aef8337b81728bb3"
     },
     "ghcr.io/faangbait/dnf-features/secure-containers:1": {
       "version": "1.0.1",
