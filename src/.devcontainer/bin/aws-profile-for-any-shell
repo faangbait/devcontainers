@@ -9,6 +9,7 @@ if [ "$1" = "--help" ] || [ "$1" = "-h" ]; then
 elif [ "$1" = "--devcontainer" ]; then
   if [ "$#" -ne 4 ] || ! [[ "$2" =~ ^[A-Za-z0-9_-]+$ && "$3" =~ ^[0-9]{12}$ && "$4" =~ ^[A-Za-z0-9+=,.@_-]+$ ]]; then
     echo "USAGE: aws-profile --devcontainer PROFILE ACCOUNT_ID ROLE" >&2
+    # shellcheck disable=SC2317
     return 2 2>/dev/null || exit 2
   fi
 

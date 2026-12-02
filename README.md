@@ -43,10 +43,4 @@ See [docs/ADR*.md](docs/)
 
 ## Less Opinionated Alternative
 
-By default, these devcontainers are highly opinionated to prefer AWS, to the point of rewriting the `ssh` command to proxy through `ssm`. To disable this behavior and use ssh like normal, include this in `devcontainer.json`:
-
-```bash
-"postCreateCommand": {
-    "rm-aws-sso": "sudo rm /etc/ssh/ssh_config.d/99-devcontainer.conf"
-}
-```
+By default, these devcontainers are highly opinionated to prefer AWS, to the point of rewriting the `ssh` command to proxy through `ssm`. That proxy is only active when `AWS_PROFILE` is set in `containerEnv`; `devcontainer-post-create` removes it at container creation otherwise. To use ssh like normal, leave `AWS_PROFILE` unset, or set `DISABLE_SSM_PROXY` to `true` (also `1` or `yes`) in `containerEnv` to turn the proxy off while keeping `AWS_PROFILE` (see `src/.devcontainer/bin/devcontainer-post-create`).

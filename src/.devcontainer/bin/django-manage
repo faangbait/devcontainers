@@ -1,4 +1,5 @@
+# shellcheck shell=bash
 dj() {
-  BASENAME=$(basename ${PROJECT_ROOT:-$PWD})
-  ssh $1 sudo -u nginx -- /opt/${BASENAME}/venv/bin/python /workspaces/${BASENAME}/manage.py "${@:2}"
+  BASENAME=$(basename "${PROJECT_ROOT:-$PWD}")
+  ssh "$1" sudo -u nginx -- /opt/"${BASENAME}"/venv/bin/python /workspaces/"${BASENAME}"/manage.py "${@:2}"
 }

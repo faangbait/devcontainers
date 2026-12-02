@@ -5,4 +5,4 @@
 # no indexing, no dep installs, no heavy I/O — those belong in post-create.sh.
 # Candidate uses: status echoes, ephemeral-state refresh.
 #
-set -euo pipefail
+# set -euo pipefail

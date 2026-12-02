@@ -23,11 +23,16 @@ ADD --unpack=true https://github.com/fluxcd/flux2/releases/download/v2.9.5/flux_
 FROM scratch AS smart-tree-payload
 ADD --unpack=true https://github.com/8b-is/smart-tree/releases/download/v24.2.0/st-x86_64-unknown-linux-gnu.tar.gz /
 
-# DEPRECATED: rtk retired. Stage kept commented for provenance.
-# FROM scratch AS rtk-payload
-# ADD --unpack https://github.com/rtk-ai/rtk/releases/download/v0.47.0/rtk-x86_64-unknown-linux-musl.tar.gz /
+# Agent skills baked into the image, pinned like the other payloads. Bump the
+# version to take a new release of faangbait/agent-skills. Agent features link
+# these skills, and /usr/local/share/agentsmd/AGENTS.md, into their own
+# harness's locations (ADR006).
+FROM scratch AS skills-payload
+ADD --unpack=true https://github.com/faangbait/agent-skills/releases/download/oci-env/v0.2.0/oci-env.tar.gz /
 
 FROM scratch AS userland-payload
+COPY --link --from=skills-payload /oci-env/ /usr/local/share/agent-skills/oci-env/
+COPY --link etc/AGENTS.md /usr/local/share/agentsmd/AGENTS.md
 
 WORKDIR /usr/local/bin
 
@@ -42,9 +47,6 @@ COPY --link --chmod=0755 bin/ssm ./ssm
 COPY --link --chmod=0755 bin/ssmssh ./ssmssh
 
 WORKDIR /etc
-COPY --link etc/AGENTS.md ./claude-code/CLAUDE.md
-# DEPRECATED: context-mode retired.
-# COPY --link etc/context-mode.json ./context-mode.json
 COPY --link etc/devcontainer-aliases.sh ./profile.d/devcontainer-aliases.sh
 COPY --link etc/shell-env.sh ./shell-env.sh
 COPY --link etc/shell-env.sh ./profile.d/shell-env.sh

@@ -32,6 +32,15 @@ for target in "${!LINKS[@]}"; do
   mkdir -p "$(dirname "$target")"
 done
 
+# AWS is opt-in via AWS_PROFILE; without it, ssh must not proxy through SSM.
+# DISABLE_SSM_PROXY=true|1|yes disables the proxy even when AWS_PROFILE is set.
+# Container-layer only: recreating the container restores the file.
+disable_ssm_proxy="${DISABLE_SSM_PROXY:-}"
+case "${disable_ssm_proxy,,}" in 1|true|yes) disable_ssm_proxy=1 ;; *) disable_ssm_proxy= ;; esac
+if [ -z "${AWS_PROFILE:-}" ] || [ -n "$disable_ssm_proxy" ]; then
+  sudo rm -f /etc/ssh/ssh_config.d/99-devcontainer.conf
+fi
+
 # Link up agents, skills, configurations
 
 for target in "${!LINKS[@]}"; do
