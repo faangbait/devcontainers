@@ -1,14 +1,14 @@
 {
   "features": {
     "ghcr.io/faangbait/dnf-features/claude:1": {
-      "version": "1.0.7",
-      "resolved": "ghcr.io/faangbait/dnf-features/claude@sha256:7a447951818a182620941616fc0adec4525a0ae90eb910b5aef8337b81728bb3",
-      "integrity": "sha256:7a447951818a182620941616fc0adec4525a0ae90eb910b5aef8337b81728bb3"
+      "version": "1.0.8",
+      "resolved": "ghcr.io/faangbait/dnf-features/claude@sha256:400c1c4c3e788514af6775f5a4770f6a1331d408234ef3b2b4c063ee762ae485",
+      "integrity": "sha256:400c1c4c3e788514af6775f5a4770f6a1331d408234ef3b2b4c063ee762ae485"
     },
     "ghcr.io/faangbait/dnf-features/secure-containers:1": {
-      "version": "1.0.1",
-      "resolved": "ghcr.io/faangbait/dnf-features/secure-containers@sha256:5d94fd05bccfb3845c9041967d9091b346bf29c86023cf9f3e78c0106b47e1cc",
-      "integrity": "sha256:5d94fd05bccfb3845c9041967d9091b346bf29c86023cf9f3e78c0106b47e1cc"
+      "version": "1.0.2",
+      "resolved": "ghcr.io/faangbait/dnf-features/secure-containers@sha256:2905bd2e21f1a9b61e6c861eca581156b737d4ced74e29df35c1891964f4639c",
+      "integrity": "sha256:2905bd2e21f1a9b61e6c861eca581156b737d4ced74e29df35c1891964f4639c"
     }
   }
 }
