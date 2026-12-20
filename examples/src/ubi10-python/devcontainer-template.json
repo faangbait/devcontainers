@@ -1,0 +1,21 @@
+{
+    "id": "ubi10-python",
+    "version": "1.0.0",
+    "name": "UBI 10 / Python",
+    "description": "The prebuilt faangbait python image with opencode as a Dev Container Feature.",
+    "documentationURL": "https://github.com/faangbait/devcontainers/tree/main/examples/src/ubi10-python",
+    "publisher": "faangbait",
+    "keywords": [
+        "ubi",
+        "ubi10",
+        "redhat",
+        "rhel",
+        "python",
+        "uv",
+        "opencode"
+    ],
+    "platforms": [
+        "Any"
+    ],
+    "options": {}
+}

@@ -1,18 +1,19 @@
 {
-    "id": "ubi10-agents",
+    "id": "ubi10-django",
     "version": "1.0.0",
-    "name": "UBI 10 with agents",
+    "name": "UBI 10 / Django",
     "description": "The prebuilt faangbait django image with Claude Code and Codex added as Dev Container Features.",
-    "documentationURL": "https://github.com/faangbait/devcontainers/tree/main/examples/src/ubi10-agents",
+    "documentationURL": "https://github.com/faangbait/devcontainers/tree/main/examples/src/ubi10-django",
     "publisher": "faangbait",
     "keywords": [
         "ubi",
         "ubi10",
-        "red-hat",
+        "redhat",
         "rhel",
         "agents",
         "claude",
-        "codex"
+        "codex",
+        "django"
     ],
     "platforms": [
         "Any"

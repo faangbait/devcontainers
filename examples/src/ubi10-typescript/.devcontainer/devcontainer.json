@@ -1,0 +1,54 @@
+{
+    "name": "UBI 10 / TypeScript",
+    "image": "faangbait/workspaces:typescript",
+    "containerEnv": {
+        "TZ": "Asia/Tokyo",
+        "NODE_ENV": "development"
+    },
+    "remoteEnv": {
+        "API_BASE_URL": "http://localhost:3000"
+    },
+    "features": {
+        "ghcr.io/faangbait/dnf-features/claude:1": {
+            "pluginMarketplaces": "anthropics/claude-plugins-official",
+            "plugins": "typescript-lsp@claude-plugins-official playwright@claude-plugins-official",
+            "pluginScope": "project"
+        },
+        "ghcr.io/faangbait/dnf-features/opencode:1": {
+            "plugins": "opencode-gitlab-auth"
+        },
+        "ghcr.io/faangbait/dnf-features/secure-containers:1": {
+            "installDockerComposeSwitch": true
+        }
+    },
+    "forwardPorts": [3000, 5173],
+    "portsAttributes": {
+        "3000": {
+            "label": "API",
+            "onAutoForward": "notify"
+        },
+        "5173": {
+            "label": "Vite dev server",
+            "onAutoForward": "openBrowser"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "esbenp.prettier-vscode",
+                "dbaeumer.vscode-eslint"
+            ],
+            "settings": {
+                "editor.formatOnSave": true,
+                "editor.defaultFormatter": "esbenp.prettier-vscode",
+                "editor.codeActionsOnSave": {
+                    "source.fixAll.eslint": "explicit"
+                }
+            }
+        }
+    },
+    "postCreateCommand": {
+        "install": "if [ -f package.json ]; then npm install; fi",
+        "git-config": "git config --global pull.rebase true"
+    }
+}

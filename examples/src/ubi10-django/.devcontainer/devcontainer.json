@@ -1,0 +1,20 @@
+{
+    "name": "UBI 10 / Django",
+    "image": "faangbait/workspaces:django",
+    "containerEnv": {
+        "TZ": "Europe/Berlin",
+        "AWS_PROFILE": "example-developer"
+    },
+    "features": {
+        "ghcr.io/faangbait/dnf-features/claude:1": {
+            "pluginMarketplaces": "anthropics/claude-plugins-official",
+            "plugins": "chrome-devtools-mcp@claude-plugins-official frontend-design@claude-plugins-official playwright@claude-plugins-official"
+        },
+        "ghcr.io/faangbait/dnf-features/codex:1": {
+            "agentVersion": "0.169.0"
+        }
+    },
+    "postCreateCommand": {
+        "configure-aws-sso": "echo W3Byb2ZpbGUgZXhhbXBsZS1kZXZlbG9wZXJdCnNzb19zZXNzaW9uID0gZXhhbXBsZS1zc28Kc3NvX2FjY291bnRfaWQgPSAxMjM0NTY3ODkwMTIKc3NvX3JvbGVfbmFtZSA9IERldmVsb3BlckFjY2VzcwpyZWdpb24gPSB1cy1lYXN0LTEKb3V0cHV0ID0ganNvbgoKW3Byb2ZpbGUgZXhhbXBsZS1hZG1pbl0Kc3NvX3Nlc3Npb24gPSBleGFtcGxlLXNzbwpzc29fYWNjb3VudF9pZCA9IDEyMzQ1Njc4OTAxMgpzc29fcm9sZV9uYW1lID0gQWRtaW5pc3RyYXRvckFjY2VzcwpyZWdpb24gPSB1cy1lYXN0LTEKb3V0cHV0ID0ganNvbgoKW3Nzby1zZXNzaW9uIGV4YW1wbGUtc3NvXQpzc29fc3RhcnRfdXJsID0gaHR0cHM6Ly9leGFtcGxlLW9yZy5hd3NhcHBzLmNvbS9zdGFydApzc29fcmVnaW9uID0gdXMtZWFzdC0xCg== | base64 -d | install -D -m 600 /dev/stdin ~/.aws/config"
+    }
+}

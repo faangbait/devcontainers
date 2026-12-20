@@ -163,7 +163,7 @@ RUN --mount=type=cache,id=ubi10-microdnf-amd64,target=/var/cache/yum,sharing=loc
     git-core gnupg2 grep gzip iproute iputils jq krb5-libs less libffi-devel libicu \
     libxml2-devel lsof make man-db nano ncurses ncurses-devel net-tools nmap-ncat \
     openssh-clients openssl-devel openssl-libs patch procps psmisc rsync sed shadow-utils \
-    socat sqlite-devel strace sudo tar unzip vim-minimal wget which xz xz-devel \
+    socat sqlite-devel strace sudo tar tzdata unzip vim-minimal wget which xz xz-devel \
     zip zlib zlib-devel zsh
 
 COPY --from=userland-payload / /
