@@ -4,8 +4,10 @@ on:
   pull_request:
     paths:
       - "examples/src/**"
-      - ".github/workflows/*templates*"
+      - ".github/workflows/validate-templates.yml"
 
+# devcontainers/action's validate-only mode only checks Feature metadata, so
+# Templates are checked here directly.
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -13,7 +15,27 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: "Validate devcontainer-template.json files"
-        uses: devcontainers/action@v1
-        with:
-          validate-only: "true"
-          base-path-to-templates: "./examples/src"
+        run: |
+          set -euo pipefail
+          status=0
+          for dir in examples/src/*/; do
+            dir="${dir%/}"
+            id="$(basename "$dir")"
+            file="$dir/devcontainer-template.json"
+            if ! jq -e . "$file" >/dev/null; then
+              echo "::error file=$file::missing or invalid JSON"; status=1; continue
+            fi
+            if [ "$(jq -r .id "$file")" != "$id" ]; then
+              echo "::error file=$file::id must match the directory name '$id'"; status=1
+            fi
+            if ! jq -e '.version | strings | test("^[0-9]+\\.[0-9]+\\.[0-9]+$")' "$file" >/dev/null; then
+              echo "::error file=$file::version must be a SemVer x.y.z string"; status=1
+            fi
+            if ! jq -e '(.name | strings | length > 0) and (.options | type == "object")' "$file" >/dev/null; then
+              echo "::error file=$file::name and options are required"; status=1
+            fi
+            if [ ! -f "$dir/.devcontainer/devcontainer.json" ] && [ ! -f "$dir/.devcontainer.json" ]; then
+              echo "::error file=$dir::missing .devcontainer/devcontainer.json"; status=1
+            fi
+          done
+          exit "$status"
