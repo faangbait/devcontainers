@@ -41,6 +41,12 @@ if [ -z "${AWS_PROFILE:-}" ] || [ -n "$disable_ssm_proxy" ]; then
   sudo rm -f /etc/ssh/ssh_config.d/99-devcontainer.conf
 fi
 
+# TZ comes from containerEnv, which doesn't exist at image build time.
+if [ -n "${TZ:-}" ] && [ -e "/usr/share/zoneinfo/$TZ" ]; then
+  sudo ln -snf "/usr/share/zoneinfo/$TZ" /etc/localtime
+  echo "$TZ" | sudo tee /etc/timezone >/dev/null
+fi
+
 # Link up agents, skills, configurations
 
 for target in "${!LINKS[@]}"; do

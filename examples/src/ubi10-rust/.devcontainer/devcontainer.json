@@ -1,0 +1,31 @@
+{
+    "name": "UBI 10 / Rust",
+    "image": "faangbait/workspaces:rust",
+    "containerEnv": {
+        "TZ": "UTC",
+        "RUST_BACKTRACE": "1",
+        "CARGO_TERM_COLOR": "always"
+    },
+    "hostRequirements": {
+        "cpus": 4,
+        "memory": "8gb"
+    },
+    "features": {
+        "ghcr.io/faangbait/dnf-features/grok:1": {
+            "pluginMarketplaces": "anthropics/claude-plugins-official",
+            "plugins": "rust-analyzer-lsp@claude-plugins-official"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "rust-lang.rust-analyzer",
+                "tamasfe.even-better-toml"
+            ],
+            "settings": {
+                "rust-analyzer.check.command": "clippy"
+            }
+        }
+    },
+    "postCreateCommand": "if [ -f Cargo.toml ]; then cargo fetch; fi"
+}

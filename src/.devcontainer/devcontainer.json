@@ -6,7 +6,8 @@
         "target": "base"
     },
     "containerEnv": {
-        "PROJECT_ROOT": "${containerWorkspaceFolder}"
+        "PROJECT_ROOT": "${containerWorkspaceFolder}",
+        "TZ": "America/Chicago"
     },
     "features": {
         "ghcr.io/devcontainers/features/common-utils:2": {

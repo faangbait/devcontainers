@@ -33,6 +33,12 @@ Each layer of the Containerfile is decoupled from the other layers, so that only
 
 `make build` builds the default images (`base`, `agents`, `python`, `django`, `devops`); `make fullbuild` adds `typescript`, `rust`, and `golang`. Builds run four at a time (`-j4`), and since the images share BuildKit layers, most of the work is deduplicated. Each image's log is held until its build finishes, so output stays readable. On a machine short on memory, run `make -j1 build`.
 
+# Getting Started / Examples
+
+If you've never used a devcontainer before, start by installing the [Dev Containers Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) in VSCode. Follow their README - our configs are built to their spec.
+
+- `examples/src/` has several folders containing example templates. Just copy the `.devcontainer` folder (including `devcontainer.json`) to your project.
+
 # Contributing
 
 I tend to go the extra few steps up front to strip out excess personal/opinionated config, but there's still plenty of opinions included. I'm willing to accept any pull request that maintains my defaults.

@@ -1,0 +1,13 @@
+{
+    "name": "UBI 10 / Python",
+    "image": "faangbait/workspaces:python",
+    "containerEnv": {
+        "TZ": "America/New_York",
+        "PYTHONUNBUFFERED": "1"
+    },
+    "features": {
+        "ghcr.io/faangbait/dnf-features/opencode:1": {}
+    },
+    "forwardPorts": [8000],
+    "postCreateCommand": "if [ -f pyproject.toml ]; then uv sync; fi"
+}
