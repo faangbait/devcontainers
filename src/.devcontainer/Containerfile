@@ -28,7 +28,7 @@ ADD --unpack=true https://github.com/8b-is/smart-tree/releases/download/v24.2.0/
 # these skills, and /usr/local/share/agentsmd/AGENTS.md, into their own
 # harness's locations (ADR006).
 FROM scratch AS skills-payload
-ADD --unpack=true https://github.com/faangbait/agent-skills/releases/download/oci-env/v0.2.0/oci-env.tar.gz /
+ADD --unpack=true https://github.com/faangbait/agent-skills/releases/download/oci-env/v0.3.0/oci-env.tar.gz /
 
 FROM scratch AS userland-payload
 COPY --link --from=skills-payload /oci-env/ /usr/local/share/agent-skills/oci-env/
