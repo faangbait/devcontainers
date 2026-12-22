@@ -1,6 +1,6 @@
 {
     "id": "ubi10-rust",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "name": "UBI 10 / Rust",
     "description": "The prebuilt faangbait rust image with Grok added as a Dev Container Feature, host requirements and rust-analyzer settings.",
     "documentationURL": "https://github.com/faangbait/devcontainers/tree/main/examples/src/ubi10-rust",
