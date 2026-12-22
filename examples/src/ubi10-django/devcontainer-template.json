@@ -1,6 +1,6 @@
 {
     "id": "ubi10-django",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "UBI 10 / Django",
     "description": "The prebuilt faangbait django image with Claude Code and Codex added as Dev Container Features.",
     "documentationURL": "https://github.com/faangbait/devcontainers/tree/main/examples/src/ubi10-django",

@@ -87,7 +87,7 @@ FROM base-dev-tools AS sass-payload
 ENV NPM_CONFIG_PREFIX=/opt/sass
 ENV PATH=/opt/sass/bin:$PATH
 RUN --mount=type=cache,id=root-npm,target=/root/.npm \
-    npm install -g sass && sass --version
+    npm install -g sass@^1.109.0 && sass --version
 
 FROM base-dev-tools AS typescript-payload
 ENV NPM_CONFIG_PREFIX=/opt/typescript
