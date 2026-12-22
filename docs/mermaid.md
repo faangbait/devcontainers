@@ -52,8 +52,8 @@ All targets include the runtime bread: core OS tools, Node.js 24/npm, Python
 | `python` | ✓ |  |  |  |  |  | ✓ |
 | `django` | ✓ | ✓ |  |  |  | `django-manage` | ✓ |
 | `rust` |  |  | ✓ |  |  |  | ✓ |
-| `typescript` |  |  |  | ✓ |  |  | ✓ |
-| `devops` | ✓ | ✓ |  |  |  | `tf` alias | ✓ |
+| `typescript` |  | ✓ |  | ✓ |  |  | ✓ |
+| `devops` | ✓ |  |  |  |  | `tf` alias | ✓ |
 | `golang` |  |  |  |  | ✓ |  | ✓ |
 
 "Agent state volume" is configuration, not image content: every variant except

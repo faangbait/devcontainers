@@ -115,6 +115,7 @@ provide. Delete any block for something you have removed or never use.
 
 - Node.js 24 and npm come from the OS packages and are linked as `node`, `npm` and `npx` in `/usr/local/bin`. This is the only Node version installed; there is no `nvm`, `fnm` or `volta`.
 - `tsc`, `tsx` and `eslint` are installed globally in `/opt/typescript/bin`, which is on `PATH` everywhere. They were installed unpinned at image build time, so their major versions may differ from what the project's `package.json` expects. Prefer the project's own copy (`npx tsc`, `npm run ...`) whenever the project depends on one, and check `tsc --version` before relying on a particular feature.
+- `sass` (Dart Sass, `^1.109.0`) is installed globally in `/opt/sass/bin`. As with the tools above, prefer the project's own copy if `package.json` declares one.
 - `/opt/typescript/bin` comes first on `PATH`, so a newer `npm install -g typescript` (or `tsx`, `eslint`) will be shadowed by the image's copy. Upgrade by adding the package to the project instead.
 - `prettier`, `pnpm`, `yarn`, `bun`, `vitest`, `jest`, `vite` and `biome` are not installed. Add them as project dependencies, or `npm install -g` them (see below).
 - Any user can run `npm install -g` without `sudo`. Global installs live in the container layer and are lost on rebuild, so put anything the project needs in `package.json`.
