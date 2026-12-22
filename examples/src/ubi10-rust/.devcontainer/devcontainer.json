@@ -27,5 +27,8 @@
             }
         }
     },
-    "postCreateCommand": "if [ -f Cargo.toml ]; then cargo fetch; fi"
+    "postCreateCommand": {
+        "cargo-fetch": "if [ -f Cargo.toml ]; then cargo fetch; fi",
+        "install-todotxt": "curl -sL https://github.com/todotxt/todo.txt-cli/releases/download/v2.15.0/todo.txt_cli-2.15.0.tar.gz | tar -xzf - -C /tmp --strip=1 && sudo sh -c 'install -Dm755 /tmp/todo.sh /usr/local/bin/todo && install -Dm644 /tmp/todo.cfg /etc/todo/config && install -Dm644 /tmp/todo_completion /usr/local/share/bash-completion/completions/todo_completion && rm -f /tmp/todo.sh /tmp/todo.cfg /tmp/todo_completion'"
+    }
 }
