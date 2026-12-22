@@ -227,15 +227,15 @@ ENV PATH=/usr/local/cargo/bin:$PATH
 
 FROM runtime AS typescript
 COPY --link --from=typescript-payload /opt/typescript/ /opt/typescript/
-ENV PATH=/opt/typescript/bin:$PATH
+COPY --link --from=sass-payload /opt/sass/ /opt/sass/
+ENV PATH=/opt/typescript/bin:/opt/sass/bin:$PATH
 
 FROM runtime AS devops
 COPY --link --from=python-payload /opt/python/ /opt/python/
-COPY --link --from=sass-payload /opt/sass/ /opt/sass/
 COPY --link --from=flux-payload --chmod=0755 /flux /opt/flux/bin/flux
 RUN echo 'alias tf=terraform' > /etc/profile.d/tf-alias.sh
 RUN echo '. <(flux completion "$(basename "$SHELL")") 2>/dev/null || true' > /etc/profile.d/flux-completion.sh
-ENV PATH=/opt/python/bin:/opt/sass/bin:/opt/flux/bin:$PATH
+ENV PATH=/opt/python/bin:/opt/flux/bin:$PATH
 
 FROM runtime AS golang
 COPY --link --from=golang-payload /usr/local/go/ /usr/local/go/
