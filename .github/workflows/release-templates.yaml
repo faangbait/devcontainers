@@ -20,7 +20,7 @@ jobs:
       pull-requests: write
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Publishes ghcr.io/<owner>/<repo>/<template-id>:<version> for each
       # template, plus the collection metadata at ghcr.io/<owner>/<repo>.
