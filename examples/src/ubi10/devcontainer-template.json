@@ -1,6 +1,6 @@
 {
     "id": "ubi10",
-    "version": "1.0.0",
+    "version": "1.1.1",
     "name": "UBI 10",
     "description": "A UBI 10 development container using the prebuilt faangbait base image.",
     "documentationURL": "https://github.com/faangbait/devcontainers/tree/main/examples/src/ubi10",
