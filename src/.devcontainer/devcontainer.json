@@ -15,7 +15,8 @@
             "username": "vscode",
             "upgradePackages": true
         },
-        "ghcr.io/faangbait/dnf-features/aws-cli:1": {}
+        "ghcr.io/faangbait/dnf-features/aws-cli:1": {},
+        "ghcr.io/faangbait/dnf-features/github-cli:1": {}
     },
     "customizations": {
         "vscode": {
