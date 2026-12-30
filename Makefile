@@ -29,11 +29,15 @@ MAKEFLAGS += -j4 --output-sync=target
 build push: $(addprefix build-, $(TARGETS))
 fullbuild fullpush: $(addprefix build-, $(FULL_TARGETS))
 
+# Each build gets a private TMPDIR. The devcontainer CLI stages Features under a
+# directory named only for its version and the current millisecond, so parallel
+# builds can otherwise overwrite each other's downloads (TAR_BAD_ARCHIVE).
 build-%:
-	@merged=$$(mktemp "$(dir $(CONFIG_$*)).merged-devcontainer.XXXXXX.json"); \
-	trap 'rm -f "$$merged"' EXIT; \
+	@tmp=$$(mktemp -d) || exit 1; \
+	merged=$$(mktemp "$(dir $(CONFIG_$*)).merged-devcontainer.XXXXXX.json"); \
+	trap 'rm -rf "$$tmp"; rm -f "$$merged"' EXIT; \
 	python3 "$(CONFIG_MERGER)" "$(CONFIG_GRAPH)" "$(CONFIG_$*)" "$$merged"; \
-	devcontainer build $(MODULE_DIR) --config "$$merged" --image-name faangbait/workspaces:$* $(if $(filter push fullpush,$(MAKECMDGOALS)),--push)
+	TMPDIR="$$tmp" devcontainer build $(MODULE_DIR) --config "$$merged" --image-name faangbait/workspaces:$* $(if $(filter push fullpush,$(MAKECMDGOALS)),--push)
 
 sbom: $(addprefix sbom-, $(FULL_TARGETS))
 
