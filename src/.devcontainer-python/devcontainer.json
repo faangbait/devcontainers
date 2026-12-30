@@ -35,8 +35,10 @@
                 "python.testing.unittestEnabled": true,
                 "python.defaultInterpreterPath": "/usr/local/bin/python",
                 "python.languageServer": "None",
+                "ty.interpreter": "/usr/local/bin/python",
                 "ty.importStrategy": "fromEnvironment",
-                "ruff.importStrategy": "fromEnvironment"
+                "ruff.importStrategy": "fromEnvironment",
+                "ruff.exclude": ["/usr/**"]
             }
         }
     },
